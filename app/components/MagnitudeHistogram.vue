@@ -1,13 +1,14 @@
 <template>
     <div>
         <h2 class="text-xl font-medium mb-2">Magnitude distribution</h2>
-        <div ref="chartEl" style="width:100%;height:360px;border:1px solid #eee;border-radius:8px;" />
+        <div ref="chartEl" class="w-100 h-[360px] border border-solid border-[#eee] rounded-[8px]" />
     </div>
 </template>
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import * as d3 from 'd3'
+import { UsgsCollection } from '../../types/global';
 
 // USGS last-24h GeoJSON “all magnitudes”
 const FEED = 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson'
@@ -29,7 +30,7 @@ function draw(features) {
     host.innerHTML = ''
 
     const { width, height } = host.getBoundingClientRect()
-    const margin = { top: 20, right: 20, bottom: 40, left: 48 }
+    const margin = { top: 24, right: 24, bottom: 48, left: 48 }
     // const w = width - margin.left - margin.right
     const h = height - margin.top - margin.bottom
 
@@ -69,7 +70,7 @@ function draw(features) {
 onMounted(async () => {
     // fetch on client (avoids SSR DOM issues)
     const res = await fetch(FEED)
-    const geo = await res.json()
+    const geo: UsgsCollection = await res.json()
     const features = geo.features || []
 
     const render = () => draw(features)
